@@ -3,6 +3,12 @@
 # This tap installs the prebuilt archives published by CatSync's release
 # workflow. Each tag ships one archive per platform plus a SHA256SUMS file, so
 # the formula pins a checksum for every supported pair.
+#
+# v0.1.0 predates the one-shot catsyncd agent; releases from the next version
+# on ship both binaries in the same archive. The conditional install/test below
+# keeps this formula installable for v0.1.0 while making the next version bump
+# pick up catsyncd automatically. When bumping to a release that contains it,
+# the conditional may be simplified to `bin.install "catsync", "catsyncd"`.
 class Catsync < Formula
   desc "Parallel, resumable file tree copier over SSH"
   homepage "https://github.com/dotfrankruan/CatSync"
@@ -32,11 +38,18 @@ class Catsync < Formula
 
   def install
     bin.install "catsync"
-    # Shell completion is not shipped yet; the binary documents its own usage.
+    # catsyncd is the opt-in one-shot daemon agent. It is installed only on
+    # this machine; catsync never copies or installs it on remote hosts.
+    bin.install "catsyncd" if File.exist?("catsyncd")
+    # Shell completion is not shipped yet; the binaries document their usage.
   end
 
   test do
-    assert_match "catsync v0.1.0", shell_output("#{bin}/catsync version")
+    assert_match "catsync v#{version}", shell_output("#{bin}/catsync version")
     assert_match "Usage: catsync", shell_output("#{bin}/catsync help")
+    if (bin/"catsyncd").exist?
+      assert_match "catsyncd v#{version}", shell_output("#{bin}/catsyncd version")
+      assert_match "\"transports\"", shell_output("#{bin}/catsyncd probe --json")
+    end
   end
 end
