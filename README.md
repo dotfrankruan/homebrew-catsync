@@ -50,9 +50,8 @@ binaries the project's release workflow builds for `linux/amd64`,
 `linux/arm64`, `darwin/amd64`, and `darwin/arm64`, with the release's
 `SHA-256` pinned in the formula.
 
-`v0.1.0` contains only `catsync`. Releases after it also contain `catsyncd`,
-the opt-in one-shot daemon agent, and the formula installs both binaries from
-the same archive. Installing `catsyncd` locally does not install or copy
+The `v0.2.0` archive contains both `catsync` and `catsyncd`, and every later
+release does too. The formula installs both binaries from the same archive. Installing `catsyncd` locally does not install or copy
 anything on remote hosts: `catsync --transport daemon` requires you to install
 `catsyncd` there yourself and never does it for you.
 

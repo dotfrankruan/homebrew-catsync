@@ -1,14 +1,11 @@
-# CatSync: parallel, resumable file-tree transfers over SSH.
+# Formula source for the dotfrankruan/homebrew-catsync tap.
 #
-# This tap installs the prebuilt archives published by CatSync's release
-# workflow. Each tag ships one archive per platform plus a SHA256SUMS file, so
-# the formula pins a checksum for every supported pair.
+# Render it from the published SHA256SUMS file:
+#   packaging/homebrew/render.sh VERSION dist/release/SHA256SUMS > catsync.rb
+# then copy the result into the tap's Formula/catsync.rb. CatSync never
+# publishes to the tap itself.
 #
-# v0.1.0 predates the one-shot catsyncd agent; releases from the next version
-# on ship both binaries in the same archive. The conditional install/test below
-# keeps this formula installable for v0.1.0 while making the next version bump
-# pick up catsyncd automatically. When bumping to a release that contains it,
-# the conditional may be simplified to `bin.install "catsync", "catsyncd"`.
+# Releases beginning with v0.2.0 ship both binaries in every archive.
 class Catsync < Formula
   desc "Parallel, resumable file tree copier over SSH"
   homepage "https://github.com/dotfrankruan/CatSync"
@@ -16,40 +13,37 @@ class Catsync < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.1.0/catsync_v0.1.0_darwin_arm64.tar.gz"
-      sha256 "616eaad23b8720c0088ee3249b3f9ca076b5184e9111a4421e72b075c6110077"
+      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.2.0/catsync_v0.2.0_darwin_arm64.tar.gz"
+      sha256 "60df7aac191a8df451a14b7272d75ed00e199ab472eb08bf9c57a7e566a305fb"
     end
     on_intel do
-      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.1.0/catsync_v0.1.0_darwin_amd64.tar.gz"
-      sha256 "7df02f9335a95578f14eb4cdb4c1a9528395851b61d4c79f710ec54a09034ece"
+      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.2.0/catsync_v0.2.0_darwin_amd64.tar.gz"
+      sha256 "7f19ac3ab798c407e84f0c48575484bca98afd30b957c85373c5b043b585b148"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.1.0/catsync_v0.1.0_linux_arm64.tar.gz"
-      sha256 "7b760e95b4143a6fa6ebbe85b77c6a59642bc80fa3119496626baf41b19f5f86"
+      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.2.0/catsync_v0.2.0_linux_arm64.tar.gz"
+      sha256 "c17b83c3f16a06cba5e328676ccedd67dfb3176a645a19ecc9d02fca64b7af8b"
     end
     on_intel do
-      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.1.0/catsync_v0.1.0_linux_amd64.tar.gz"
-      sha256 "7567beea5ed11e8acecdfe6df87da084fb6d97ea8228d82f2ae7414fe49e7f7b"
+      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.2.0/catsync_v0.2.0_linux_amd64.tar.gz"
+      sha256 "6ceed8f251e407e09443df6b41d0fa59adbaafbfca27ef98550cacb053f96ba8"
     end
   end
 
   def install
-    bin.install "catsync"
-    # catsyncd is the opt-in one-shot daemon agent. It is installed only on
-    # this machine; catsync never copies or installs it on remote hosts.
-    bin.install "catsyncd" if File.exist?("catsyncd")
-    # Shell completion is not shipped yet; the binaries document their usage.
+    # Both binaries ship in every archive from the daemon milestone on. catsyncd is the
+    # opt-in one-shot daemon agent; installing it locally never installs or
+    # copies anything on remote hosts.
+    bin.install "catsync", "catsyncd"
   end
 
   test do
     assert_match "catsync v#{version}", shell_output("#{bin}/catsync version")
     assert_match "Usage: catsync", shell_output("#{bin}/catsync help")
-    if (bin/"catsyncd").exist?
-      assert_match "catsyncd v#{version}", shell_output("#{bin}/catsyncd version")
-      assert_match "\"transports\"", shell_output("#{bin}/catsyncd probe --json")
-    end
+    assert_match "catsyncd v#{version}", shell_output("#{bin}/catsyncd version")
+    assert_match "\"transports\"", shell_output("#{bin}/catsyncd probe --json")
   end
 end
