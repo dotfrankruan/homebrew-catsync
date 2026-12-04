@@ -13,23 +13,23 @@ class Catsync < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.3.0/catsync_v0.3.0_darwin_arm64.tar.gz"
-      sha256 "7076b96f0bafd41c6a2726c90deb7b670f9db79ea62cef4f146932b9036577af"
+      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.3.1/catsync_v0.3.1_darwin_arm64.tar.gz"
+      sha256 "5a1b096f5e443d90ada299686fe6f8798c337b16bb0234450eb599b3c9094655"
     end
     on_intel do
-      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.3.0/catsync_v0.3.0_darwin_amd64.tar.gz"
-      sha256 "cfac55f8d8d7a8ac9d16a005595eed7e5e3c0c8b70348783f1b92f6acb11bad3"
+      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.3.1/catsync_v0.3.1_darwin_amd64.tar.gz"
+      sha256 "de902083c827c0d7b2311c5ca6153d802931fc23438d53339201d5b507eb4056"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.3.0/catsync_v0.3.0_linux_arm64.tar.gz"
-      sha256 "c3319c95dd2a8887fa48dfce59c860e72f546233a1bdfede5d4c164f6184504c"
+      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.3.1/catsync_v0.3.1_linux_arm64.tar.gz"
+      sha256 "9266643eb43e27eaf4cf5fc4bfdf741f3fb382b21864ff9f609453f6d67eec7e"
     end
     on_intel do
-      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.3.0/catsync_v0.3.0_linux_amd64.tar.gz"
-      sha256 "11e54bc9a4755d8a1e893676e702b12882a364b27b926f28063788125da72c57"
+      url "https://github.com/dotfrankruan/CatSync/releases/download/v0.3.1/catsync_v0.3.1_linux_amd64.tar.gz"
+      sha256 "71862a956382d1eb4afc4214c39780b08ecce5bb93654e72ae17a7fa0ea7e89e"
     end
   end
 
